@@ -45,9 +45,8 @@ class reader(object):
         return self
 
     def __next__(self):
-        line = ''
-
-        while line == '':
+        line = next(self.f).strip()
+        while not line:
             line = next(self.f).strip()
 
         return json.loads(line, **self.kwargs)
